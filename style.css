@@ -1,0 +1,57 @@
+/* Basic styles for QR card component */
+:root{
+  --bg: hsl(212, 45%, 89%); /* Slate 300 */
+  --card-bg: hsl(0,0%,100%); /* White */
+  --text: hsl(218, 44%, 22%); /* Slate 900 */
+  --muted: hsl(216, 15%, 48%); /* Slate 500 */
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+body{
+  margin:0;
+  font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  gap:20px;
+  padding:24px;
+  color:var(--text);
+  font-size:15px;
+}
+.qr-card{
+  background:var(--card-bg);
+  width:300px;
+  border-radius:16px;
+  padding:24px;
+  box-shadow: 0 8px 24px rgba(16,24,40,0.08);
+  text-align:center;
+}
+.qr-image{width:100%;height:auto;border-radius:12px}
+.qr-title{font-size:1.125rem;margin:18px 0 8px;color:var(--text);font-weight:700}
+.qr-copy{font-size:0.9375rem;color:var(--muted);line-height:1.4;margin:0}
+.attribution{font-size:0.8125rem;text-align:center;margin-top:12px;color:var(--muted)}
+.attribution a{color:hsl(228,45%,44%);text-decoration:none}
+.attribution a:hover{text-decoration:underline}
+
+@media(min-width:600px){
+  .qr-card{width:340px;padding:28px}
+}
+
+/* Load Outfit from Google Fonts when available */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap');
+
+/* Keyboard focus styles for accessibility */
+a:focus-visible, .attribution a:focus-visible {
+  outline: 3px solid hsl(228, 45%, 44%);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.qr-card:focus-within{
+  box-shadow: 0 8px 28px rgba(16,24,40,0.12);
+}
